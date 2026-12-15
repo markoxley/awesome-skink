@@ -11,6 +11,8 @@ scales add mod/markoxley/<repo>[@version]  # fetch into the scales cache
 
 then `import "mod/markoxley/<repo>"` in your sources.
 
+Entries marked **stdlib** have moved into the Skink standard library; use the shown `std/...` path instead of installing that part with `scales`. Partial moves are labeled explicitly.
+
 ## Contents
 
 - [Awesome Skink ](#awesome-skink-)
@@ -31,7 +33,7 @@ then `import "mod/markoxley/<repo>"` in your sources.
 *Drivers, abstraction layers, and ORMs for connecting and operating databases.*
 
 - [skink-dbx](https://github.com/markoxley/skink-dbx) — Shared database-driver core: connection vtables, DSN parsing, buffered/TLS connections, SCRAM auth, value model, and connection pooling.
-- [skink-postgres](https://github.com/markoxley/skink-postgres) — PostgreSQL driver: pure-Skink v3 wire protocol, cleartext/MD5/SCRAM-SHA-256 auth, simple + extended query, TLS, dbx adapter.
+- [skink-postgres](https://github.com/markoxley/skink-postgres) — **stdlib core (`std/pg`); dbx adapter remains external** — PostgreSQL driver: pure-Skink v3 wire protocol, cleartext/MD5/SCRAM-SHA-256 auth, simple + extended query, TLS, dbx adapter.
 - [skink-mysql](https://github.com/markoxley/skink-mysql) — MySQL/MariaDB driver: pure-Skink wire protocol (packets, lenenc), `mysql_native_password` + `caching_sha2_password` auth, COM_QUERY + prepared statements, TLS, dbx adapter.
 - [skink-mssql](https://github.com/markoxley/skink-mssql) — Microsoft SQL Server driver: pure-Skink TDS 7.x (PRELOGIN, LOGIN7, SQLBatch, `sp_executesql` params, token streams), TLS negotiation, transactions, dbx adapter.
 - [skink-mongo](https://github.com/markoxley/skink-mongo) — MongoDB driver: pure-Skink BSON codec + OP_MSG wire protocol, SCRAM-SHA-1/SHA-256 auth, CRUD with cursors, dbx adapter.
@@ -42,22 +44,22 @@ then `import "mod/markoxley/<repo>"` in your sources.
 
 *Frameworks and libraries for building web applications and services.*
 
-- [skink-zilla](https://github.com/markoxley/skink-zilla) — Fiber-style web framework: app/ctx, routing groups, JWT, sessions, authorization, rate limiting, CORS, multipart uploads, WebSocket — over `std/web`.
+- [skink-zilla](https://github.com/markoxley/skink-zilla) — **stdlib (`std/web`)** — Fiber-style web framework: app/ctx, routing groups, JWT, sessions, authorization, rate limiting, CORS, multipart uploads, WebSocket — over `std/web`.
 
 ## AI & NLP
 
 *Speech, language, and ML-adjacent tooling.*
 
-- [skink-vox](https://github.com/markoxley/skink-vox) — NLP module for Skink.
-- [skink-stt](https://github.com/markoxley/skink-stt) — Speech-to-text: pluggable provider interface, OpenAI-compatible REST transcription (multipart upload), whisper.cpp and generic subprocess providers.
-- [skink-tts](https://github.com/markoxley/skink-tts) — Text-to-speech: pluggable provider interface, OpenAI-compatible REST provider, espeak/piper/say subprocess providers.
+- [skink-vox](https://github.com/markoxley/skink-vox) — **stdlib (`std/vox`)** — NLP module for Skink.
+- [skink-stt](https://github.com/markoxley/skink-stt) — **stdlib (`std/stt`)** — Speech-to-text: pluggable provider interface, OpenAI-compatible REST transcription (multipart upload), whisper.cpp and generic subprocess providers.
+- [skink-tts](https://github.com/markoxley/skink-tts) — **stdlib (`std/tts`)** — Text-to-speech: pluggable provider interface, OpenAI-compatible REST provider, espeak/piper/say subprocess providers.
 
 ## Multimedia
 
 *Audio, image, and computer vision libraries.*
 
-- [skink-audio](https://github.com/markoxley/skink-audio) — PCM/WAV audio: DSP (gain/mix/filters/resample), FFT spectrum analysis, oscillators + ADSR synthesis, subprocess playback (aplay/paplay/ffplay/afplay).
-- [skink-cv](https://github.com/markoxley/skink-cv) — Computer vision: pure-Skink image core (PNG/BMP/PPM, resize/crop/flip, convolutions, Sobel edges, thresholding, histogram equalization, connected components, Harris corners) plus an optional OpenCV backend in `cv/ocv`.
+- [skink-audio](https://github.com/markoxley/skink-audio) — **stdlib (`std/audio`)** — PCM/WAV audio: DSP (gain/mix/filters/resample), FFT spectrum analysis, oscillators + ADSR synthesis, subprocess playback (aplay/paplay/ffplay/afplay).
+- [skink-cv](https://github.com/markoxley/skink-cv) — **stdlib core (`std/cv`); OpenCV backend remains external** — Computer vision: pure-Skink image core (PNG/BMP/PPM, resize/crop/flip, convolutions, Sobel edges, thresholding, histogram equalization, connected components, Harris corners) plus an optional OpenCV backend in `cv/ocv`.
 
 ## Game Development
 
@@ -71,7 +73,7 @@ then `import "mod/markoxley/<repo>"` in your sources.
 
 ## Configuration
 
-- [skink-nest](https://github.com/markoxley/skink-nest) — Configuration management for Skink.
+- [skink-nest](https://github.com/markoxley/skink-nest) — **stdlib (`std/nest`)** — Configuration management for Skink.
 
 ## Development Tools
 
